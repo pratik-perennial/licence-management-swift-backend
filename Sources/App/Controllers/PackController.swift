@@ -156,6 +156,14 @@ struct SubscriptionPackCreateRequest: Content {
     let sku: String
     let price: Double
     let validityMonths: Int
+    
+    enum CodingKeys: String, CodingKey {
+        case name
+        case description
+        case sku
+        case price
+        case validityMonths = "validity_months"
+    }
 }
 
 struct SubscriptionPackUpdateRequest: Content {
@@ -164,6 +172,14 @@ struct SubscriptionPackUpdateRequest: Content {
     let sku: String?
     let price: Double?
     let validityMonths: Int?
+    
+    enum CodingKeys: String, CodingKey {
+        case name
+        case description
+        case sku
+        case price
+        case validityMonths = "validity_months"
+    }
 }
 
 struct SubscriptionPackResponse: Content {
