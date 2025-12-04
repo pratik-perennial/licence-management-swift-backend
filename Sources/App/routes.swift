@@ -2,6 +2,21 @@ import Vapor
 
 func routes(_ app: Application) throws {
     
+    // Root route
+    app.get { req -> RootResponse in
+        return RootResponse(
+            name: "License Management API",
+            version: "1.0.0",
+            status: "running",
+            endpoints: EndpointsInfo(
+                authentication: "/api/admin/login, /api/customer/login, /api/customer/signup",
+                admin: "/api/v1/admin/*",
+                customer: "/api/v1/customer/*",
+                sdk: "/sdk/*"
+            )
+        )
+    }
+    
     // Frontend Authentication APIs (No JWT Required)
     app.post("api", "admin", "login", use: AuthController.adminLogin)
     app.post("api", "customer", "login", use: AuthController.customerLogin)

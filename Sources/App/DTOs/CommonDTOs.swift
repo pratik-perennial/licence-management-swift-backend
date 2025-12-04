@@ -22,3 +22,17 @@ struct PaginatedResponse<T: Content>: Content {
     let pagination: PaginationInfo
 }
 
+struct RootResponse: Content {
+    let name: String
+    let version: String
+    let status: String
+    let endpoints: EndpointsInfo
+}
+
+struct EndpointsInfo: Content {
+    let authentication: String
+    let admin: String
+    let customer: String
+    let sdk: String
+}
+
